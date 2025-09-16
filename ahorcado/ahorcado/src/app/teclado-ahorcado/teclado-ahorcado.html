@@ -1,0 +1,14 @@
+<div class="teclado">
+  @for (fila of filas; track $index) {
+    <div class="fila">
+      @for (letra of fila; track letra) {
+        <button 
+          (click)="letraPresionada(letra)" 
+          [disabled]="estaPulsada(letra)" 
+          [class.pulsada]="estaPulsada(letra)">
+          {{ letra }}
+        </button>
+      }
+    </div>
+  }
+</div>

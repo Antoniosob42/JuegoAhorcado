@@ -1,0 +1,23 @@
+<div class="contenedor-ahorcado">
+
+  <app-imagen-ahorcado [fallos]="numfallos()"></app-imagen-ahorcado>
+
+<app-palabra-ahorcado 
+  [letraEscrita]="letraActual()"
+  [nuevaPalabra]="reiniciarPartida()" 
+  (letraResultado)="resultadoLetra($event)"
+  (palabraCompletada)="partidaGanada($event)">
+</app-palabra-ahorcado>
+
+<app-teclado-ahorcado
+  [juegoReiniciado]="reiniciarPartida()"
+  [juegoTerminado]="juegoTerminado()"
+  (letraSeleccionada)="procesarLetra($event)">
+</app-teclado-ahorcado>
+
+  <div class="controles">
+    <p>{{ mensajeEstado() }}</p>
+    <button (click)="reiniciar()">Reiniciar Juego</button>
+  </div>
+
+</div>
